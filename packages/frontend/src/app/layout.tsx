@@ -10,11 +10,17 @@ import CompareDrawer from '../components/CompareDrawer';
 import ProductQuickView from '../components/ProductQuickView';
 
 export const metadata: Metadata = {
-  title: 'Zynox Gadgets | Premier Tech & Gadget Destination in Bangladesh',
+  title: {
+    default: 'Zynox Gadgets | Premier Tech & Gadget Destination in Bangladesh',
+    template: '%s | Zynox Gadgets',
+  },
   description:
-    'Shop authentic smartphones, smartwatches, earbuds, laptops, chargers, and tech lifestyle accessories with official warranty and fastest delivery across Bangladesh.',
+    'Zynox Gadgets is Bangladesh’s premier tech store for 100% authentic smartphones, smartwatches, earbuds, laptops, chargers, and gadgets with official warranty and nationwide cash on delivery.',
   keywords: [
-    'zynox gadgets',
+    'Zynox Gadgets',
+    'Zynox Gadget',
+    'Zynox Gadgets BD',
+    'Zynox Tech Store',
     'gadget store bangladesh',
     'apple gadgets bd',
     'smartphones bd',
@@ -23,14 +29,79 @@ export const metadata: Metadata = {
     'bKash online payment gadgets',
   ],
   authors: [{ name: 'Zynox Gadgets' }],
+  creator: 'Zynox Gadgets',
+  publisher: 'Zynox Gadgets',
   metadataBase: new URL('https://zynoxgadgets.com'),
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
     title: 'Zynox Gadgets | Premier Tech & Gadget Destination in Bangladesh',
     description: 'Premier gadget shopping in Bangladesh. 100% genuine products with official brand warranties.',
     type: 'website',
     locale: 'en_BD',
     siteName: 'Zynox Gadgets',
+    url: 'https://zynoxgadgets.com',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zynox Gadgets | Premier Tech & Gadget Destination in Bangladesh',
+    description: 'Premier gadget shopping in Bangladesh. 100% genuine products with official brand warranties.',
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://zynoxgadgets.com/#organization',
+      name: 'Zynox Gadgets',
+      alternateName: ['Zynox Gadgets BD', 'Zynox Tech', 'Zynox'],
+      url: 'https://zynoxgadgets.com',
+      logo: 'https://zynoxgadgets.com/logo.png',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+880 1700-ZYNOXG',
+        contactType: 'customer service',
+        areaServed: 'BD',
+        availableLanguage: ['en', 'bn'],
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Zynox Tower, Level 4, Dhanmondi 27',
+        addressLocality: 'Dhaka',
+        postalCode: '1209',
+        addressCountry: 'BD',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://zynoxgadgets.com/#website',
+      url: 'https://zynoxgadgets.com',
+      name: 'Zynox Gadgets',
+      description: 'Premier Tech & Gadget Destination in Bangladesh',
+      publisher: {
+        '@id': 'https://zynoxgadgets.com/#organization',
+      },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://zynoxgadgets.com/search?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -47,6 +118,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col antialiased selection:bg-primary-500 selection:text-white">
         <Providers>
           <Header />
