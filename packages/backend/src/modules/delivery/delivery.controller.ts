@@ -20,4 +20,16 @@ export class DeliveryController {
 
   @UseGuards(JwtAuthGuard, RolesGuard) @Roles(UserRole.OWNER, UserRole.MANAGER) @ApiBearerAuth()
   @Patch('charges/:id') updateCharge(@Param('id') id: string, @Body() dto: any) { return this.deliveryService.updateCharge(id, dto); }
+
+  @Public()
+  @Post('steadfast/create')
+  createSteadfastOrder(@Body() body: any) {
+    return this.deliveryService.createSteadfastOrder(body);
+  }
+
+  @Public()
+  @Get('steadfast/track/:trackingCode')
+  trackSteadfast(@Param('trackingCode') trackingCode: string) {
+    return this.deliveryService.checkSteadfastTracking(trackingCode);
+  }
 }

@@ -9,6 +9,7 @@ import {
 import SearchBar from './SearchBar';
 import LanguageToggle from './LanguageToggle';
 import ThemeToggle from './ThemeToggle';
+import Logo from './Logo';
 import { useStore } from '../lib/store';
 import { useLanguage } from '../hooks/useLanguage';
 import { HOTLINE_NUMBER, CATEGORIES_LIST, POPULAR_BRANDS } from '../lib/constants';
@@ -69,19 +70,7 @@ export default function Header() {
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
 
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-xl shadow-lg shadow-indigo-500/25">
-                Z
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-black tracking-tight text-gray-900 dark:text-white">
-                  Zynox<span className="text-indigo-600">Gadgets</span>
-                </span>
-                <span className="text-[9px] font-bold text-gray-400 tracking-widest -mt-1 uppercase">
-                  Bangladesh
-                </span>
-              </div>
-            </Link>
+            <Logo />
           </div>
 
           {/* Search Bar */}

@@ -37,6 +37,8 @@ export default function CheckoutPage() {
   const [district, setDistrict] = useState('Dhaka');
   const [streetAddress, setStreetAddress] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
+  const [senderPhone, setSenderPhone] = useState('');
+  const [trxId, setTrxId] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'BKASH' | 'NAGAD' | 'ROCKET' | 'SSLCOMMERZ' | 'CASH_ON_DELIVERY' | 'EMI'>('BKASH');
 
   useEffect(() => {
@@ -107,7 +109,13 @@ export default function CheckoutPage() {
         addressId,
         paymentMethod,
         couponCode: couponCode || undefined,
-        note: orderNotes,
+        note: [
+          orderNotes,
+          senderPhone ? `[${paymentMethod} Sender: ${senderPhone}]` : '',
+          trxId ? `[TrxID: ${trxId}]` : '',
+        ]
+          .filter(Boolean)
+          .join(' | '),
         guestEmail: email || undefined,
         guestPhone: phone,
         items: cart.map((item) => ({
@@ -368,6 +376,62 @@ export default function CheckoutPage() {
                   </span>
                 </div>
               </label>
+
+              {/* bKash / Nagad Direct Payment Instruction Box */}
+              {(paymentMethod === 'BKASH' || paymentMethod === 'NAGAD') && (
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white space-y-3 border border-indigo-500/40 shadow-md">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-gray-200">
+                      {paymentMethod === 'BKASH' ? 'bKash Personal / Send Money' : 'Nagad Personal / Send Money'}
+                    </span>
+                    <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+                      Active Instant Verify
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-800/90 flex items-center justify-between border border-slate-700">
+                    <div>
+                      <span className="text-[11px] text-gray-400 block">Send Money to Number:</span>
+                      <span className="font-mono font-black text-base text-amber-300 tracking-wider">+8801634681661</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard.writeText('01634681661')}
+                      className="text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1.5 rounded-lg transition"
+                    >
+                      Copy Number
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                      <label className="text-[11px] font-medium text-gray-300 block mb-1">
+                        Your {paymentMethod === 'BKASH' ? 'bKash' : 'Nagad'} Number *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="01XXXXXXXXX"
+                        value={senderPhone}
+                        onChange={(e) => setSenderPhone(e.target.value)}
+                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-gray-300 block mb-1">
+                        Transaction ID (TrxID) *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. BL9A4X789"
+                        value={trxId}
+                        onChange={(e) => setTrxId(e.target.value)}
+                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-400"
+                      />
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-gray-300 leading-relaxed">
+                    * আপনার বিকাশ বা নগদ অ্যাপ থেকে <strong>+8801634681661</strong> নম্বরে Send Money করুন এবং উপরে আপনার প্রেরক নম্বর ও TrxID লিখে অর্ডার সম্পন্ন করুন।
+                  </p>
+                </div>
+              )}
 
               {/* SSLCommerz (Card / Net Banking) */}
               <label className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition ${

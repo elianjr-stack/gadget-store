@@ -1,9 +1,9 @@
 export const SITE_NAME = 'Zynox Gadgets';
 export const SITE_TAGLINE = 'The Ultimate Gadget Destination';
 export const SITE_DESCRIPTION = 'Zynox Gadgets – The premier authentic gadget & consumer tech destination in Bangladesh. Official smartphones, smartwatches, earbuds, laptops, chargers, and tech lifestyle accessories.';
-export const HOTLINE_NUMBER = '+880 1700-ZYNOXG';
-export const WHATSAPP_NUMBER = '8801700996633';
-export const SUPPORT_EMAIL = 'support@zynoxgadgets.com';
+export const HOTLINE_NUMBER = '+880 1634-681661';
+export const WHATSAPP_NUMBER = '8801634681661';
+export const SUPPORT_EMAIL = 'jubayer.it@gmail.com';
 export const STORE_ADDRESS = 'Zynox Tower, Level 4, Dhanmondi 27, Dhaka - 1209, Bangladesh';
 
 export const BRAND_COLOR_MAP: Record<string, { brandColor: string; accentColor: string; textColor: string; badgeColor: string }> = {

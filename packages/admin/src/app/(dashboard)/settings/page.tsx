@@ -7,9 +7,9 @@ import toast from 'react-hot-toast';
 export default function SettingsAdminPage() {
   const [siteName, setSiteName] = useState('Zynox Gadgets');
   const [tagline, setTagline] = useState('The Ultimate Gadget Destination');
-  const [hotline, setHotline] = useState('+880 1700-ZYNOXG');
-  const [whatsapp, setWhatsapp] = useState('8801700996633');
-  const [supportEmail, setSupportEmail] = useState('support@zynoxgadgets.com');
+  const [hotline, setHotline] = useState('+880 1634-681661');
+  const [whatsapp, setWhatsapp] = useState('8801634681661');
+  const [supportEmail, setSupportEmail] = useState('jubayer.it@gmail.com');
   const [storeAddress, setStoreAddress] = useState('Zynox Tower, Level 4, Dhanmondi 27, Dhaka - 1209, Bangladesh');
   const [dhakaCharge, setDhakaCharge] = useState('60');
   const [outsideDhakaCharge, setOutsideDhakaCharge] = useState('120');

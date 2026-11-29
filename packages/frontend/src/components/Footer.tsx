@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, ShieldCheck, Truck, RefreshCw, CreditCard } from 'lucide-react';
 import { HOTLINE_NUMBER, SUPPORT_EMAIL, CATEGORIES_LIST, POPULAR_BRANDS } from '../lib/constants';
+import Logo from './Logo';
 
 export default function Footer() {
   return (
@@ -10,14 +11,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-xl shadow-md">
-                Z
-              </div>
-              <span className="text-xl font-black text-white">
-                Zynox<span className="text-indigo-500">Gadgets</span>
-              </span>
-            </Link>
+            <Logo />
 
             <p className="text-xs text-gray-400 max-w-sm leading-relaxed">
               Zynox Gadgets is the premier tech and authentic gadget retail ecosystem in Bangladesh. Genuine smartphones, smartwatches, earbuds, audio gear, and lifestyle tech with official brand warranty and lightning-fast nationwide express delivery.

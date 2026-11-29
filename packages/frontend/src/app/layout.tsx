@@ -73,10 +73,11 @@ const jsonLd = {
       name: 'Zynox Gadgets',
       alternateName: ['Zynox Gadgets BD', 'Zynox Tech', 'Zynox'],
       url: 'https://zynoxgadgets.netlify.app',
-      logo: 'https://zynoxgadgets.netlify.app/logo.png',
+      logo: 'https://zynoxgadgets.netlify.app/logo.svg',
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: '+880 1700-ZYNOXG',
+        telephone: '+880 1634-681661',
+        email: 'jubayer.it@gmail.com',
         contactType: 'customer service',
         areaServed: 'BD',
         availableLanguage: ['en', 'bn'],
@@ -122,6 +123,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/favicon.svg" />
         <meta name="google-site-verification" content="8WUCtdyAC5fElLcwModx-3Nz0UU8qFUsD5C7mFDiZn0" />
         <script
           type="application/ld+json"
