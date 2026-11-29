@@ -59,6 +59,9 @@ export const metadata: Metadata = {
     title: 'Zynox Gadgets | Premier Tech & Gadget Destination in Bangladesh',
     description: 'Premier gadget shopping in Bangladesh. 100% genuine products with official brand warranties.',
   },
+  verification: {
+    google: '8WUCtdyAC5fElLcwModx-3Nz0UU8qFUsD5C7mFDiZn0',
+  },
 };
 
 const jsonLd = {
@@ -119,6 +122,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="google-site-verification" content="8WUCtdyAC5fElLcwModx-3Nz0UU8qFUsD5C7mFDiZn0" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
