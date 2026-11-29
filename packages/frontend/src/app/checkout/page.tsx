@@ -42,6 +42,12 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<'BKASH' | 'NAGAD' | 'ROCKET' | 'SSLCOMMERZ' | 'CASH_ON_DELIVERY' | 'EMI'>('BKASH');
 
   useEffect(() => {
+    // 🔒 Mandatory auth: redirect to register if not logged in
+    if (!user) {
+      toast.error('অর্ডার করতে হলে আগে অ্যাকাউন্ট তৈরি করুন!', { duration: 4000 });
+      router.push('/auth/register?redirect=/checkout');
+      return;
+    }
     // Fetch all 64 districts
     api
       .get('/delivery/districts')

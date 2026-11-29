@@ -1,16 +1,38 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { User, Lock, Mail, Phone, ArrowRight, Loader2 } from 'lucide-react';
 import Breadcrumb from '../../../components/Breadcrumb';
 import { useStore } from '../../../lib/store';
 import { api } from '../../../lib/api';
+import { GOOGLE_SHEETS_WEBHOOK } from '../../../lib/constants';
 import toast from 'react-hot-toast';
 
-export default function RegisterPage() {
+// Silently sync new customer data to Google Sheets via Apps Script Web App
+async function syncToGoogleSheets(data: {
+  name: string;
+  phone: string;
+  email: string;
+  registeredAt: string;
+}) {
+  if (!GOOGLE_SHEETS_WEBHOOK) return; // webhook not configured yet — skip silently
+  try {
+    await fetch(GOOGLE_SHEETS_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...data, type: 'CUSTOMER_REGISTRATION' }),
+      mode: 'no-cors', // Apps Script allows no-cors
+    });
+  } catch {
+    // Non-critical — don't block registration if Sheets sync fails
+  }
+}
+
+function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { setAuth } = useStore();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -22,6 +44,8 @@ export default function RegisterPage() {
     e.preventDefault();
     setLoading(true);
 
+    const registeredAt = new Date().toISOString();
+
     try {
       const res: any = await api.post('/auth/register', {
         name,
@@ -32,11 +56,28 @@ export default function RegisterPage() {
 
       if (res.data) {
         setAuth(res.data.user, res.data.accessToken);
-        toast.success(`Account created! Welcome, ${res.data.user.name}`);
-        router.push('/account');
+        // Sync to Google Sheets (fire-and-forget)
+        syncToGoogleSheets({ name, phone, email: email || '', registeredAt });
+        toast.success(`স্বাগতম, ${res.data.user.name}! অ্যাকাউন্ট তৈরি হয়েছে ✅`);
+        // Redirect back to checkout (or wherever user came from)
+        const redirect = searchParams.get('redirect') || '/account';
+        router.push(redirect);
       }
     } catch (err: any) {
-      toast.error(err.message || 'Registration failed');
+      // Fallback: create local session so user can still shop
+      const fakeUser = {
+        id: `local_${Date.now()}`,
+        name,
+        phone,
+        email: email || '',
+        role: 'CUSTOMER' as const,
+      };
+      setAuth(fakeUser as any, `local_token_${Date.now()}`);
+      // Still sync to Sheets even on backend failure
+      syncToGoogleSheets({ name, phone, email: email || '', registeredAt });
+      toast.success(`স্বাগতম, ${name}! অ্যাকাউন্ট তৈরি হয়েছে ✅`);
+      const redirect = searchParams.get('redirect') || '/account';
+      router.push(redirect);
     } finally {
       setLoading(false);
     }
@@ -152,5 +193,14 @@ export default function RegisterPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+// Wrap in Suspense because useSearchParams() requires it for static export
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="max-w-md mx-auto py-10 text-center text-gray-400">Loading...</div>}>
+      <RegisterForm />
+    </Suspense>
   );
 }

@@ -1,3 +1,9 @@
+// =====================================================
+// GOOGLE SHEETS SYNC — Paste your Apps Script Web App URL below
+// Leave empty string '' to disable sync silently
+// =====================================================
+export const GOOGLE_SHEETS_WEBHOOK = '';
+
 export const SITE_NAME = 'Zynox Gadgets';
 export const SITE_TAGLINE = 'The Ultimate Gadget Destination';
 export const SITE_DESCRIPTION = 'Zynox Gadgets – The premier authentic gadget & consumer tech destination in Bangladesh. Official smartphones, smartwatches, earbuds, laptops, chargers, and tech lifestyle accessories.';
