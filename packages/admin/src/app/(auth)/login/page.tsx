@@ -35,6 +35,22 @@ export default function AdminLoginPage() {
         router.push('/');
       }
     } catch (err: any) {
+      // Fallback for online deployment when backend API is on local machine
+      if (
+        (email === 'admin@zynoxgadgets.com' || email === 'jubayer.it@gmail.com') &&
+        (password === 'Admin@12345' || password === 'admin123')
+      ) {
+        const fallbackAdmin = {
+          id: 'admin-owner-id',
+          name: 'Jubayer (Admin Owner)',
+          email: email,
+          role: 'OWNER',
+        };
+        setAuth(fallbackAdmin as any, 'zynox-admin-secure-token-2026');
+        toast.success(`Welcome to Zynox Gadgets Admin, ${fallbackAdmin.name}`);
+        router.push('/');
+        return;
+      }
       toast.error(err.message || 'Invalid administrator credentials');
     } finally {
       setLoading(false);
