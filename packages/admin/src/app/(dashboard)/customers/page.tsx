@@ -4,10 +4,92 @@ import React, { useState, useEffect } from 'react';
 import DataTable from '../../../components/DataTable';
 import { formatDate } from '../../../lib/utils';
 import { api } from '../../../lib/api';
-import { Users, Mail, Phone } from 'lucide-react';
+import { Users, Mail, Phone, FileDown } from 'lucide-react';
+import {
+  Document, Packer, Paragraph, Table, TableRow, TableCell,
+  TextRun, HeadingLevel, AlignmentType, WidthType, BorderStyle,
+  ShadingType,
+} from 'docx';
+
+// ---- Generate and download customer list as .docx ----
+async function exportCustomersToWord(customers: any[]) {
+  const headerCells = ['#', 'Name', 'Phone', 'Email', 'Orders', 'Joined', 'Status'].map(
+    (text) =>
+      new TableCell({
+        shading: { type: ShadingType.SOLID, color: '4F46E5' },
+        children: [new Paragraph({
+          children: [new TextRun({ text, bold: true, color: 'FFFFFF', size: 20 })],
+          alignment: AlignmentType.CENTER,
+        })],
+      })
+  );
+
+  const dataRows = customers.map((c, i) =>
+    new TableRow({
+      children: [
+        `${i + 1}`,
+        c.name || '—',
+        c.phone || '—',
+        c.email || '—',
+        `${c._count?.orders ?? 0}`,
+        c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-BD') : '—',
+        c.isActive ? 'Active' : 'Inactive',
+      ].map((val) =>
+        new TableCell({
+          shading: i % 2 === 0 ? { type: ShadingType.SOLID, color: 'F8F7FF' } : undefined,
+          children: [new Paragraph({
+            children: [new TextRun({ text: val, size: 18 })],
+          })],
+        })
+      ),
+    })
+  );
+
+  const doc = new Document({
+    sections: [{
+      children: [
+        new Paragraph({
+          text: 'ZYNOX GADGETS',
+          heading: HeadingLevel.HEADING_1,
+          alignment: AlignmentType.CENTER,
+        }),
+        new Paragraph({
+          children: [new TextRun({ text: 'Customer Registration Report', bold: true, size: 26, color: '4F46E5' })],
+          alignment: AlignmentType.CENTER,
+        }),
+        new Paragraph({
+          children: [new TextRun({ text: `Generated: ${new Date().toLocaleString('en-BD')}  |  Total Customers: ${customers.length}`, size: 18, color: '666666' })],
+          alignment: AlignmentType.CENTER,
+        }),
+        new Paragraph({ text: '' }),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({ tableHeader: true, children: headerCells }),
+            ...dataRows,
+          ],
+        }),
+        new Paragraph({ text: '' }),
+        new Paragraph({
+          children: [new TextRun({ text: 'Phone: +880 1634-681661  |  Email: jubayer.it@gmail.com  |  zynoxgadgets.netlify.app', size: 16, color: '999999' })],
+          alignment: AlignmentType.CENTER,
+        }),
+      ],
+    }],
+  });
+
+  const blob = await Packer.toBlob(doc);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `zynox-customers-${new Date().toISOString().slice(0, 10)}.docx`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function CustomersAdminPage() {
   const [customers, setCustomers] = useState<any[]>([]);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     api
@@ -25,6 +107,15 @@ export default function CustomersAdminPage() {
         ]);
       });
   }, []);
+
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      await exportCustomersToWord(customers);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const columns = [
     {
@@ -72,13 +163,23 @@ export default function CustomersAdminPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-          Customer Accounts
-        </h1>
-        <p className="text-xs text-slate-500">
-          List of registered gadget buyers with order histories and contact credentials
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+            Customer Accounts
+          </h1>
+          <p className="text-xs text-slate-500">
+            List of registered gadget buyers with order histories and contact credentials
+          </p>
+        </div>
+        <button
+          onClick={handleExport}
+          disabled={exporting || customers.length === 0}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow transition disabled:opacity-50"
+        >
+          <FileDown className="w-4 h-4" />
+          {exporting ? 'Exporting...' : 'Export Word (.docx)'}
+        </button>
       </div>
 
       <DataTable
