@@ -319,6 +319,114 @@ export default function AdminOrderDetailPage() {
           </div>
         </div>
       </div>
+
+      {/* ── PRINT-ONLY OFFICIAL CASH MEMO / INVOICE ── */}
+      <div className="print-only p-8 max-w-3xl mx-auto bg-white text-black font-sans leading-relaxed">
+        {/* Memo Header */}
+        <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-6">
+          <div>
+            <h1 className="text-2xl font-black tracking-tight text-slate-900">ZYNOX GADGETS</h1>
+            <p className="text-xs font-semibold text-slate-600">The Ultimate Gadget Destination in Bangladesh</p>
+            <p className="text-[11px] text-slate-500 mt-1">Zynox Tower, Level 4, Dhanmondi 27, Dhaka - 1209</p>
+            <p className="text-[11px] text-slate-600 font-bold">Hotline: +880 1634-681661 • WhatsApp: +880 1634-681661</p>
+            <p className="text-[11px] text-slate-500">Email: jubayer.it@gmail.com • Web: zynoxgadgets.netlify.app</p>
+          </div>
+          <div className="text-right">
+            <span className="inline-block border-2 border-slate-900 px-3 py-1 font-black text-xs uppercase tracking-widest bg-slate-100">
+              CASH MEMO / INVOICE
+            </span>
+            <p className="text-xs font-mono font-bold mt-2">Invoice #: {order.orderNumber}</p>
+            <p className="text-[11px] text-slate-600">Date: {formatDate(order.createdAt)}</p>
+            <p className="text-[11px] font-bold text-slate-700">Payment: {order.paymentMethod} ({order.paymentStatus})</p>
+            {order.courierName && (
+              <p className="text-[11px] text-slate-600">Courier: {order.courierName} ({order.trackingNumber || 'N/A'})</p>
+            )}
+          </div>
+        </div>
+
+        {/* Customer Bill To */}
+        <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 mb-6 text-xs">
+          <p className="font-bold uppercase tracking-wider text-[10px] text-slate-500 mb-1">Customer / Bill To:</p>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <p className="font-bold text-slate-900 text-sm">{order.address?.fullName || order.user?.name}</p>
+              <p className="text-slate-700 font-semibold">{order.address?.phone || order.user?.phone}</p>
+              {order.user?.email && <p className="text-slate-500">{order.user.email}</p>}
+            </div>
+            <div>
+              <p className="text-slate-800">{order.address?.streetAddress}</p>
+              <p className="font-bold text-slate-900">{order.address?.district}, Bangladesh</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Items Table */}
+        <table className="w-full text-xs border border-slate-200 mb-6">
+          <thead>
+            <tr className="bg-slate-900 text-white font-bold">
+              <th className="p-2.5 text-left border border-slate-700">#</th>
+              <th className="p-2.5 text-left border border-slate-700">Product Description</th>
+              <th className="p-2.5 text-center border border-slate-700">SKU</th>
+              <th className="p-2.5 text-center border border-slate-700">Qty</th>
+              <th className="p-2.5 text-right border border-slate-700">Unit Price</th>
+              <th className="p-2.5 text-right border border-slate-700">Total (৳)</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200">
+            {order.items?.map((item: any, i: number) => (
+              <tr key={item.id || i} className={i % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}>
+                <td className="p-2.5 border border-slate-200 font-bold">{i + 1}</td>
+                <td className="p-2.5 border border-slate-200 font-bold">{item.name}</td>
+                <td className="p-2.5 border border-slate-200 text-center font-mono text-[11px] text-slate-600">{item.sku || 'N/A'}</td>
+                <td className="p-2.5 border border-slate-200 text-center font-bold">{item.quantity}</td>
+                <td className="p-2.5 border border-slate-200 text-right">{formatPrice(item.price)}</td>
+                <td className="p-2.5 border border-slate-200 text-right font-bold">{formatPrice(item.price * item.quantity)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {/* Financial Summary */}
+        <div className="flex justify-end mb-8">
+          <div className="w-64 text-xs space-y-1.5 border border-slate-200 p-3 rounded-lg bg-slate-50">
+            <div className="flex justify-between text-slate-700">
+              <span>Subtotal:</span>
+              <span className="font-semibold">{formatPrice(order.subtotal)}</span>
+            </div>
+            <div className="flex justify-between text-slate-700">
+              <span>Delivery Charge:</span>
+              <span className="font-semibold">{formatPrice(order.deliveryCharge)}</span>
+            </div>
+            {order.discount > 0 && (
+              <div className="flex justify-between text-emerald-700 font-semibold">
+                <span>Discount / Coupon:</span>
+                <span>-{formatPrice(order.discount)}</span>
+              </div>
+            )}
+            <div className="flex justify-between font-black text-sm pt-2 border-t-2 border-slate-900 text-slate-900">
+              <span>Net Payable:</span>
+              <span>{formatPrice(order.total)}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer Terms & Signatures */}
+        <div className="border-t border-slate-200 pt-6 mt-6">
+          <div className="flex justify-between items-end text-xs">
+            <div className="space-y-1 max-w-sm text-[10px] text-slate-500">
+              <p className="font-bold text-slate-700 text-xs">Terms & Warranty Conditions:</p>
+              <p>1. Please keep this cash memo safely for official warranty claims.</p>
+              <p>2. 7 Days replacement warranty for manufacturing defects.</p>
+              <p>3. Physical damage or water damage is not covered under brand warranty.</p>
+            </div>
+            <div className="text-center">
+              <div className="w-40 border-b border-slate-400 mb-1"></div>
+              <p className="text-[11px] font-bold text-slate-700">Authorized Signature</p>
+              <p className="text-[10px] text-slate-500">Zynox Gadgets Bangladesh</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

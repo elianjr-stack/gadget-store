@@ -25,7 +25,9 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen bg-slate-50 flex">
       {/* Sidebar */}
-      <Sidebar />
+      <div className="no-print">
+        <Sidebar />
+      </div>
 
       {/* Main Content Area */}
       <div
@@ -33,7 +35,9 @@ export default function DashboardLayout({
           sidebarOpen ? 'ml-64' : 'ml-20'
         }`}
       >
-        <Topbar />
+        <div className="no-print">
+          <Topbar />
+        </div>
         <main className="p-6 sm:p-8 flex-1 max-w-7xl w-full mx-auto space-y-6">
           {children}
         </main>
