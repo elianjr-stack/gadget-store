@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { POPULAR_BRANDS, CATEGORIES_LIST } from '../lib/constants';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zynoxgadgets.com';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zynoxgadgets.netlify.app';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [

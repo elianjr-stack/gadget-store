@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Zynox Gadgets' }],
   creator: 'Zynox Gadgets',
   publisher: 'Zynox Gadgets',
-  metadataBase: new URL('https://zynoxgadgets.com'),
+  metadataBase: new URL('https://zynoxgadgets.netlify.app'),
   alternates: {
     canonical: '/',
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_BD',
     siteName: 'Zynox Gadgets',
-    url: 'https://zynoxgadgets.com',
+    url: 'https://zynoxgadgets.netlify.app',
   },
   twitter: {
     card: 'summary_large_image',
@@ -69,11 +69,11 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://zynoxgadgets.com/#organization',
+      '@id': 'https://zynoxgadgets.netlify.app/#organization',
       name: 'Zynox Gadgets',
       alternateName: ['Zynox Gadgets BD', 'Zynox Tech', 'Zynox'],
-      url: 'https://zynoxgadgets.com',
-      logo: 'https://zynoxgadgets.com/logo.png',
+      url: 'https://zynoxgadgets.netlify.app',
+      logo: 'https://zynoxgadgets.netlify.app/logo.png',
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+880 1700-ZYNOXG',
@@ -91,16 +91,16 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://zynoxgadgets.com/#website',
-      url: 'https://zynoxgadgets.com',
+      '@id': 'https://zynoxgadgets.netlify.app/#website',
+      url: 'https://zynoxgadgets.netlify.app',
       name: 'Zynox Gadgets',
       description: 'Premier Tech & Gadget Destination in Bangladesh',
       publisher: {
-        '@id': 'https://zynoxgadgets.com/#organization',
+        '@id': 'https://zynoxgadgets.netlify.app/#organization',
       },
       potentialAction: {
         '@type': 'SearchAction',
-        target: 'https://zynoxgadgets.com/search?q={search_term_string}',
+        target: 'https://zynoxgadgets.netlify.app/search?q={search_term_string}',
         'query-input': 'required name=search_term_string',
       },
     },
